@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ article.title }} - GEO 文章助手</title>
+<link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+<script src="https://cdn.bootcdn.net/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; font-size: 16px; line-height: 1.8; color: #1a1a2e; background: #f8f9fa; padding: 0; }
+
+.top-bar { background: #1a1a2e; color: #fff; padding: 14px 28px; display: flex; align-items: center; gap: 16px; position: sticky; top: 0; z-index: 10; }
+.top-bar a { color: #7c83ff; text-decoration: none; font-size: 14px; }
+.top-bar a:hover { text-decoration: underline; }
+.top-bar .title { font-size: 18px; font-weight: 700; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top-bar .meta { font-size: 13px; color: #aaa; white-space: nowrap; }
+
+.container { max-width: 900px; margin: 0 auto; padding: 32px 28px 60px; background: #fff; min-height: calc(100vh - 56px); }
+
+/* ── Markdown ── */
+.markdown-body h1 { font-size: 28px; margin: 28px 0 16px; border-bottom: 2px solid #7c83ff; padding-bottom: 8px; }
+.markdown-body h2 { font-size: 22px; margin: 24px 0 12px; }
+.markdown-body h3 { font-size: 18px; margin: 18px 0 10px; }
+.markdown-body p { margin: 10px 0; }
+.markdown-body strong { color: #1a1a2e; }
+.markdown-body blockquote { border-left: 4px solid #7c83ff; padding: 10px 20px; margin: 14px 0; background: #f8f8ff; border-radius: 0 8px 8px 0; color: #444; }
+.markdown-body table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 15px; }
+.markdown-body th, .markdown-body td { border: 1px solid #ddd; padding: 10px 14px; text-align: left; }
+.markdown-body th { background: #f0f2ff; font-weight: 600; }
+.markdown-body tr:nth-child(even) { background: #fafafa; }
+.markdown-body ul, .markdown-body ol { padding-left: 28px; margin: 10px 0; }
+.markdown-body li { margin: 5px 0; }
+.markdown-body code { background: #f0f0f0; padding: 2px 7px; border-radius: 4px; font-size: 14px; }
+.markdown-body pre { background: #1a1a2e; color: #e0e0e0; padding: 16px 20px; border-radius: 8px; overflow-x: auto; font-size: 14px; margin: 14px 0; }
+.markdown-body hr { border: none; border-top: 1px solid #e0e0e0; margin: 24px 0; }
+
+@media (max-width: 768px) {
+  .container { padding: 20px 16px; }
+  .top-bar { padding: 12px 16px; flex-wrap: wrap; }
+  .top-bar .title { font-size: 16px; }
+  .markdown-body h1 { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a href="/">← 返回</a>
+  <div class="title">{{ article.title }}</div>
+  <div class="meta">{{ article.word_count }} 字 · {{ article.direction }} · {{ article.created_at }}</div>
+</div>
+<div class="container">
+  <div class="markdown-body" id="content"></div>
+</div>
+<script src="https://cdn.bootcdn.net/ajax/libs/marked/15.0.7/marked.min.js"></script>
+<script>
+document.getElementById('content').innerHTML = marked.parse({{ article.raw_markdown | tojson | safe }});
+</script>
+</body>
+</html>
